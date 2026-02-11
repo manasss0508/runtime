@@ -84,7 +84,7 @@ impl Executor {
     fn get_waker(&self, id: usize) -> Waker {
         Waker {
             id,
-            thread: Thread::current(),
+            thread: thread::current(),
             ready_queue: CURRENT_EXECUTOR.with(|q| q.ready_queue.clone() )
         }
     }
@@ -103,7 +103,7 @@ impl Executor {
     }
 
     // entry point to executor
-    fn block_on<F>(&mut self, future: F)
+    pub fn block_on<F>(&mut self, future: F)
     where F: Future<Output=String> + 'static {
         spawn(future);
 

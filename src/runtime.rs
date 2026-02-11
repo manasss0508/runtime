@@ -1,4 +1,4 @@
-pub use executor::{spwan,Executor,Waker};
+pub use executor::{Executor,Waker};
 pub use reactor::*;
 mod executor;
 mod reactor;

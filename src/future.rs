@@ -28,13 +28,13 @@ struct JoinAll<F: Future> {
 
 impl<F:Future> Future for JoinAll<F> {
     type Output = String;
-    fn poll(&mut self) -> PollState<Self::Output> {
+    fn poll(&mut self, waker: &Waker) -> PollState<Self::Output> {
         for (finished,future) in self.futures.iter_mut() {
             if *finished {
                 continue;
             }
 
-            match future.poll() {
+            match future.poll(waker) {
                 PollState::Ready(_) => {
                     *finished = true;
                     self.finished_count += 1
